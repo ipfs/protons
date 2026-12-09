@@ -5,6 +5,11 @@ enum EnumType {
   Val2 = 1;
 }
 
+message SubMessage {
+  string foo = 1;
+  uint32 bar = 2;
+}
+
 message OneOfMessage {
   oneof myOneOfProp {
     string fieldOne = 1;
@@ -15,6 +20,10 @@ message OneOfMessage {
     EnumType fieldFour = 4;
   }
   string fieldFive = 5;
+  oneof myOneOfMixed {
+    SubMessage fieldSix = 6;
+    string fieldSeven = 7;
+  }
 }
 
 message MessageWithoutOneOfs {
@@ -23,4 +32,18 @@ message MessageWithoutOneOfs {
   EnumType fieldThree = 3;
   EnumType fieldFour = 4;
   string fieldFive = 5;
+  SubMessage fieldSix = 6;
+  string fieldSeven = 7;
+}
+
+message ThreeMemberOneOf {
+  oneof choice {
+    string a = 1;
+    string b = 2;
+    string c = 3;
+  }
+}
+
+message OneOfParent {
+  OneOfMessage child = 1;
 }

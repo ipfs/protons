@@ -195,9 +195,26 @@ export class Field implements MessageField {
     const type: Type = parent.findType(this.type)
 
     return `case ${this.id}: {
-              obj.${this.name} = ${type.getDecoder(this)}
+              obj.${this.name} = ${type.getDecoder(this)}${this.getOneOfDecoder()}
               break
             }`
+  }
+
+  /**
+   * Clear the other members of this field's oneof, so the member that appears
+   * last on the wire wins
+   */
+  protected getOneOfDecoder (): string {
+    const output = (this.oneof ?? [])
+      .filter(name => name !== this.name)
+      .map(name => `
+
+              if (obj.${name} != null) {
+                delete obj.${name}
+              }`)
+      .join('')
+
+    return output === '' ? '' : `${output}\n`
   }
 
   getStreamingDecoder (parent: Parent): string {

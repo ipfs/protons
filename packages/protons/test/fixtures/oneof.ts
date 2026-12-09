@@ -18,12 +18,147 @@ export namespace EnumType {
   }
 }
 
+export interface SubMessage {
+  foo: string
+  bar: number
+}
+
+export interface SubMessageInput {
+  foo?: string
+  bar?: number
+}
+
+export namespace SubMessage {
+  let _codec: Codec<SubMessage, SubMessageInput>
+
+  export const codec = (): Codec<SubMessage, SubMessageInput> => {
+    if (_codec == null) {
+      _codec = message<SubMessage, SubMessageInput>((obj, w, opts = {}) => {
+        if (opts.lengthDelimited !== false) {
+          w.fork()
+        }
+
+        if ((obj.foo != null && obj.foo !== '')) {
+          w.uint32(10)
+          w.string(obj.foo)
+        }
+
+        if ((obj.bar != null && obj.bar !== 0)) {
+          w.uint32(16)
+          w.uint32(obj.bar)
+        }
+
+        if (opts.lengthDelimited !== false) {
+          w.ldelim()
+        }
+      }, (r, length) => {
+        const obj: any = {
+          foo: '',
+          bar: 0
+        }
+
+        const end = length == null ? r.len : r.pos + length
+
+        while (r.pos < end) {
+          const tag = r.uint32()
+
+          switch (tag >>> 3) {
+            case 1: {
+              obj.foo = r.string()
+              break
+            }
+            case 2: {
+              obj.bar = r.uint32()
+              break
+            }
+            default: {
+              r.skipType(tag & 7)
+              break
+            }
+          }
+        }
+
+        return obj
+      }, function * (r, length, prefix) {
+        const end = length == null ? r.len : r.pos + length
+
+        if (prefix !== '.') {
+          yield {
+            field: prefix.endsWith('.') ? prefix.substring(0, prefix.length - 1) : prefix,
+            type: 'start',
+            message: 'SubMessage'
+          }
+        }
+
+        while (r.pos < end) {
+          const tag = r.uint32()
+
+          switch (tag >>> 3) {
+            case 1: {
+              yield {
+                field: `${prefix}foo`,
+                value: r.string()
+              }
+              break
+            }
+            case 2: {
+              yield {
+                field: `${prefix}bar`,
+                value: r.uint32()
+              }
+              break
+            }
+            default: {
+              r.skipType(tag & 7)
+              break
+            }
+          }
+        }
+
+        if (prefix !== '.') {
+          yield {
+            field: prefix.endsWith('.') ? prefix.substring(0, prefix.length - 1) : prefix,
+            type: 'end',
+            message: 'SubMessage'
+          }
+        }
+      })
+    }
+
+    return _codec
+  }
+
+  export interface SubMessageFooFieldEvent {
+    field: '.foo'
+    value: string
+  }
+
+  export interface SubMessageBarFieldEvent {
+    field: '.bar'
+    value: number
+  }
+
+  export function encode (obj: SubMessageInput): Uint8Array<ArrayBuffer> {
+    return encodeMessage(obj, SubMessage.codec())
+  }
+
+  export function decode (buf: Uint8Array | Uint8ArrayList, opts?: DecodeOptions<SubMessage>): SubMessage {
+    return decodeMessage(buf, SubMessage.codec(), opts)
+  }
+
+  export function stream (buf: Uint8Array | Uint8ArrayList, opts?: DecodeOptions<SubMessage>): Generator<SubMessageFooFieldEvent | SubMessageBarFieldEvent> {
+    return streamMessage(buf, SubMessage.codec(), opts)
+  }
+}
+
 export interface OneOfMessage {
   fieldOne?: string
   fieldTwo?: string
   fieldThree?: EnumType
   fieldFour?: EnumType
   fieldFive: string
+  fieldSix?: SubMessage
+  fieldSeven?: string
 }
 
 export interface OneOfMessageInput {
@@ -32,6 +167,8 @@ export interface OneOfMessageInput {
   fieldThree?: EnumType
   fieldFour?: EnumType
   fieldFive?: string
+  fieldSix?: SubMessageInput
+  fieldSeven?: string
 }
 
 export namespace OneOfMessage {
@@ -62,6 +199,14 @@ export namespace OneOfMessage {
           obj.fieldFour = undefined
         }
 
+        if (obj.fieldSeven != null) {
+          obj.fieldSix = undefined
+        }
+
+        if (obj.fieldSix != null) {
+          obj.fieldSeven = undefined
+        }
+
         if (obj.fieldOne != null) {
           w.uint32(10)
           w.string(obj.fieldOne)
@@ -87,10 +232,20 @@ export namespace OneOfMessage {
           w.string(obj.fieldFive)
         }
 
+        if (obj.fieldSix != null) {
+          w.uint32(50)
+          SubMessage.codec().encode(obj.fieldSix, w)
+        }
+
+        if (obj.fieldSeven != null) {
+          w.uint32(58)
+          w.string(obj.fieldSeven)
+        }
+
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
+      }, (r, length, opts = {}) => {
         const obj: any = {
           fieldFive: ''
         }
@@ -103,22 +258,62 @@ export namespace OneOfMessage {
           switch (tag >>> 3) {
             case 1: {
               obj.fieldOne = r.string()
+
+              if (obj.fieldTwo != null) {
+                delete obj.fieldTwo
+              }
+
               break
             }
             case 2: {
               obj.fieldTwo = r.string()
+
+              if (obj.fieldOne != null) {
+                delete obj.fieldOne
+              }
+
               break
             }
             case 3: {
               obj.fieldThree = EnumType.codec().decode(r)
+
+              if (obj.fieldFour != null) {
+                delete obj.fieldFour
+              }
+
               break
             }
             case 4: {
               obj.fieldFour = EnumType.codec().decode(r)
+
+              if (obj.fieldThree != null) {
+                delete obj.fieldThree
+              }
+
               break
             }
             case 5: {
               obj.fieldFive = r.string()
+              break
+            }
+            case 6: {
+              obj.fieldSix = SubMessage.codec().decode(r, r.uint32(), {
+                limits: opts.limits?.fieldSix
+              })
+
+              if (obj.fieldSeven != null) {
+                delete obj.fieldSeven
+              }
+
+              break
+            }
+            case 7: {
+              obj.fieldSeven = r.string()
+
+              if (obj.fieldSix != null) {
+                delete obj.fieldSix
+              }
+
               break
             }
             default: {
@@ -128,24 +323,8 @@ export namespace OneOfMessage {
           }
         }
 
-        if (obj.fieldTwo != null) {
-          delete obj.fieldOne
-        }
-
-        if (obj.fieldOne != null) {
-          delete obj.fieldTwo
-        }
-
-        if (obj.fieldFour != null) {
-          delete obj.fieldThree
-        }
-
-        if (obj.fieldThree != null) {
-          delete obj.fieldFour
-        }
-
         return obj
-      }, function * (r, length, prefix) {
+      }, function * (r, length, prefix, opts = {}) {
         const end = length == null ? r.len : r.pos + length
 
         if (prefix !== '.') {
@@ -191,6 +370,20 @@ export namespace OneOfMessage {
             case 5: {
               yield {
                 field: `${prefix}fieldFive`,
+                value: r.string()
+              }
+              break
+            }
+            case 6: {
+              yield * SubMessage.codec().stream(r, r.uint32(), `${prefix}fieldSix.`, {
+                limits: opts.limits?.fieldSix
+              })
+
+              break
+            }
+            case 7: {
+              yield {
+                field: `${prefix}fieldSeven`,
                 value: r.string()
               }
               break
@@ -240,6 +433,31 @@ export namespace OneOfMessage {
     value: string
   }
 
+  export interface OneOfMessageFieldSixMessageStart {
+    field: '.fieldSix'
+    type: 'start'
+  }
+
+  export interface OneOfMessageFieldSixMessageEnd {
+    field: '.fieldSix'
+    type: 'end'
+  }
+
+  export interface OneOfMessageFieldSixFooFieldEvent {
+    field: '.fieldSix.foo'
+    value: string
+  }
+
+  export interface OneOfMessageFieldSixBarFieldEvent {
+    field: '.fieldSix.bar'
+    value: number
+  }
+
+  export interface OneOfMessageFieldSevenFieldEvent {
+    field: '.fieldSeven'
+    value: string
+  }
+
   export function encode (obj: OneOfMessageInput): Uint8Array<ArrayBuffer> {
     return encodeMessage(obj, OneOfMessage.codec())
   }
@@ -248,7 +466,7 @@ export namespace OneOfMessage {
     return decodeMessage(buf, OneOfMessage.codec(), opts)
   }
 
-  export function stream (buf: Uint8Array | Uint8ArrayList, opts?: DecodeOptions<OneOfMessage>): Generator<OneOfMessageFieldOneFieldEvent | OneOfMessageFieldTwoFieldEvent | OneOfMessageFieldThreeFieldEvent | OneOfMessageFieldFourFieldEvent | OneOfMessageFieldFiveFieldEvent> {
+  export function stream (buf: Uint8Array | Uint8ArrayList, opts?: DecodeOptions<OneOfMessage>): Generator<OneOfMessageFieldOneFieldEvent | OneOfMessageFieldTwoFieldEvent | OneOfMessageFieldThreeFieldEvent | OneOfMessageFieldFourFieldEvent | OneOfMessageFieldFiveFieldEvent | OneOfMessageFieldSixMessageStart | OneOfMessageFieldSixMessageEnd | OneOfMessageFieldSixFooFieldEvent | OneOfMessageFieldSixBarFieldEvent | OneOfMessageFieldSevenFieldEvent> {
     return streamMessage(buf, OneOfMessage.codec(), opts)
   }
 }
@@ -259,6 +477,8 @@ export interface MessageWithoutOneOfs {
   fieldThree: EnumType
   fieldFour: EnumType
   fieldFive: string
+  fieldSix?: SubMessage
+  fieldSeven: string
 }
 
 export interface MessageWithoutOneOfsInput {
@@ -267,6 +487,8 @@ export interface MessageWithoutOneOfsInput {
   fieldThree?: EnumType
   fieldFour?: EnumType
   fieldFive?: string
+  fieldSix?: SubMessageInput
+  fieldSeven?: string
 }
 
 export namespace MessageWithoutOneOfs {
@@ -304,16 +526,27 @@ export namespace MessageWithoutOneOfs {
           w.string(obj.fieldFive)
         }
 
+        if (obj.fieldSix != null) {
+          w.uint32(50)
+          SubMessage.codec().encode(obj.fieldSix, w)
+        }
+
+        if ((obj.fieldSeven != null && obj.fieldSeven !== '')) {
+          w.uint32(58)
+          w.string(obj.fieldSeven)
+        }
+
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
+      }, (r, length, opts = {}) => {
         const obj: any = {
           fieldOne: '',
           fieldTwo: '',
           fieldThree: EnumType.Val1,
           fieldFour: EnumType.Val1,
-          fieldFive: ''
+          fieldFive: '',
+          fieldSeven: ''
         }
 
         const end = length == null ? r.len : r.pos + length
@@ -342,6 +575,16 @@ export namespace MessageWithoutOneOfs {
               obj.fieldFive = r.string()
               break
             }
+            case 6: {
+              obj.fieldSix = SubMessage.codec().decode(r, r.uint32(), {
+                limits: opts.limits?.fieldSix
+              })
+              break
+            }
+            case 7: {
+              obj.fieldSeven = r.string()
+              break
+            }
             default: {
               r.skipType(tag & 7)
               break
@@ -350,7 +593,7 @@ export namespace MessageWithoutOneOfs {
         }
 
         return obj
-      }, function * (r, length, prefix) {
+      }, function * (r, length, prefix, opts = {}) {
         const end = length == null ? r.len : r.pos + length
 
         if (prefix !== '.') {
@@ -400,6 +643,20 @@ export namespace MessageWithoutOneOfs {
               }
               break
             }
+            case 6: {
+              yield * SubMessage.codec().stream(r, r.uint32(), `${prefix}fieldSix.`, {
+                limits: opts.limits?.fieldSix
+              })
+
+              break
+            }
+            case 7: {
+              yield {
+                field: `${prefix}fieldSeven`,
+                value: r.string()
+              }
+              break
+            }
             default: {
               r.skipType(tag & 7)
               break
@@ -445,6 +702,31 @@ export namespace MessageWithoutOneOfs {
     value: string
   }
 
+  export interface MessageWithoutOneOfsFieldSixMessageStart {
+    field: '.fieldSix'
+    type: 'start'
+  }
+
+  export interface MessageWithoutOneOfsFieldSixMessageEnd {
+    field: '.fieldSix'
+    type: 'end'
+  }
+
+  export interface MessageWithoutOneOfsFieldSixFooFieldEvent {
+    field: '.fieldSix.foo'
+    value: string
+  }
+
+  export interface MessageWithoutOneOfsFieldSixBarFieldEvent {
+    field: '.fieldSix.bar'
+    value: number
+  }
+
+  export interface MessageWithoutOneOfsFieldSevenFieldEvent {
+    field: '.fieldSeven'
+    value: string
+  }
+
   export function encode (obj: MessageWithoutOneOfsInput): Uint8Array<ArrayBuffer> {
     return encodeMessage(obj, MessageWithoutOneOfs.codec())
   }
@@ -453,7 +735,368 @@ export namespace MessageWithoutOneOfs {
     return decodeMessage(buf, MessageWithoutOneOfs.codec(), opts)
   }
 
-  export function stream (buf: Uint8Array | Uint8ArrayList, opts?: DecodeOptions<MessageWithoutOneOfs>): Generator<MessageWithoutOneOfsFieldOneFieldEvent | MessageWithoutOneOfsFieldTwoFieldEvent | MessageWithoutOneOfsFieldThreeFieldEvent | MessageWithoutOneOfsFieldFourFieldEvent | MessageWithoutOneOfsFieldFiveFieldEvent> {
+  export function stream (buf: Uint8Array | Uint8ArrayList, opts?: DecodeOptions<MessageWithoutOneOfs>): Generator<MessageWithoutOneOfsFieldOneFieldEvent | MessageWithoutOneOfsFieldTwoFieldEvent | MessageWithoutOneOfsFieldThreeFieldEvent | MessageWithoutOneOfsFieldFourFieldEvent | MessageWithoutOneOfsFieldFiveFieldEvent | MessageWithoutOneOfsFieldSixMessageStart | MessageWithoutOneOfsFieldSixMessageEnd | MessageWithoutOneOfsFieldSixFooFieldEvent | MessageWithoutOneOfsFieldSixBarFieldEvent | MessageWithoutOneOfsFieldSevenFieldEvent> {
     return streamMessage(buf, MessageWithoutOneOfs.codec(), opts)
+  }
+}
+
+export interface ThreeMemberOneOf {
+  a?: string
+  b?: string
+  c?: string
+}
+
+export interface ThreeMemberOneOfInput {
+  a?: string
+  b?: string
+  c?: string
+}
+
+export namespace ThreeMemberOneOf {
+  let _codec: Codec<ThreeMemberOneOf, ThreeMemberOneOfInput>
+
+  export const codec = (): Codec<ThreeMemberOneOf, ThreeMemberOneOfInput> => {
+    if (_codec == null) {
+      _codec = message<ThreeMemberOneOf, ThreeMemberOneOfInput>((obj, w, opts = {}) => {
+        if (opts.lengthDelimited !== false) {
+          w.fork()
+        }
+
+        obj = { ...obj }
+
+        if (obj.c != null) {
+          obj.b = undefined
+          obj.a = undefined
+        }
+
+        if (obj.b != null) {
+          obj.c = undefined
+          obj.a = undefined
+        }
+
+        if (obj.a != null) {
+          obj.c = undefined
+          obj.b = undefined
+        }
+
+        if (obj.a != null) {
+          w.uint32(10)
+          w.string(obj.a)
+        }
+
+        if (obj.b != null) {
+          w.uint32(18)
+          w.string(obj.b)
+        }
+
+        if (obj.c != null) {
+          w.uint32(26)
+          w.string(obj.c)
+        }
+
+        if (opts.lengthDelimited !== false) {
+          w.ldelim()
+        }
+      }, (r, length) => {
+        const obj: any = {}
+
+        const end = length == null ? r.len : r.pos + length
+
+        while (r.pos < end) {
+          const tag = r.uint32()
+
+          switch (tag >>> 3) {
+            case 1: {
+              obj.a = r.string()
+
+              if (obj.b != null) {
+                delete obj.b
+              }
+
+              if (obj.c != null) {
+                delete obj.c
+              }
+
+              break
+            }
+            case 2: {
+              obj.b = r.string()
+
+              if (obj.a != null) {
+                delete obj.a
+              }
+
+              if (obj.c != null) {
+                delete obj.c
+              }
+
+              break
+            }
+            case 3: {
+              obj.c = r.string()
+
+              if (obj.a != null) {
+                delete obj.a
+              }
+
+              if (obj.b != null) {
+                delete obj.b
+              }
+
+              break
+            }
+            default: {
+              r.skipType(tag & 7)
+              break
+            }
+          }
+        }
+
+        return obj
+      }, function * (r, length, prefix) {
+        const end = length == null ? r.len : r.pos + length
+
+        if (prefix !== '.') {
+          yield {
+            field: prefix.endsWith('.') ? prefix.substring(0, prefix.length - 1) : prefix,
+            type: 'start',
+            message: 'ThreeMemberOneOf'
+          }
+        }
+
+        while (r.pos < end) {
+          const tag = r.uint32()
+
+          switch (tag >>> 3) {
+            case 1: {
+              yield {
+                field: `${prefix}a`,
+                value: r.string()
+              }
+              break
+            }
+            case 2: {
+              yield {
+                field: `${prefix}b`,
+                value: r.string()
+              }
+              break
+            }
+            case 3: {
+              yield {
+                field: `${prefix}c`,
+                value: r.string()
+              }
+              break
+            }
+            default: {
+              r.skipType(tag & 7)
+              break
+            }
+          }
+        }
+
+        if (prefix !== '.') {
+          yield {
+            field: prefix.endsWith('.') ? prefix.substring(0, prefix.length - 1) : prefix,
+            type: 'end',
+            message: 'ThreeMemberOneOf'
+          }
+        }
+      })
+    }
+
+    return _codec
+  }
+
+  export interface ThreeMemberOneOfAFieldEvent {
+    field: '.a'
+    value: string
+  }
+
+  export interface ThreeMemberOneOfBFieldEvent {
+    field: '.b'
+    value: string
+  }
+
+  export interface ThreeMemberOneOfCFieldEvent {
+    field: '.c'
+    value: string
+  }
+
+  export function encode (obj: ThreeMemberOneOfInput): Uint8Array<ArrayBuffer> {
+    return encodeMessage(obj, ThreeMemberOneOf.codec())
+  }
+
+  export function decode (buf: Uint8Array | Uint8ArrayList, opts?: DecodeOptions<ThreeMemberOneOf>): ThreeMemberOneOf {
+    return decodeMessage(buf, ThreeMemberOneOf.codec(), opts)
+  }
+
+  export function stream (buf: Uint8Array | Uint8ArrayList, opts?: DecodeOptions<ThreeMemberOneOf>): Generator<ThreeMemberOneOfAFieldEvent | ThreeMemberOneOfBFieldEvent | ThreeMemberOneOfCFieldEvent> {
+    return streamMessage(buf, ThreeMemberOneOf.codec(), opts)
+  }
+}
+
+export interface OneOfParent {
+  child?: OneOfMessage
+}
+
+export interface OneOfParentInput {
+  child?: OneOfMessageInput
+}
+
+export namespace OneOfParent {
+  let _codec: Codec<OneOfParent, OneOfParentInput>
+
+  export const codec = (): Codec<OneOfParent, OneOfParentInput> => {
+    if (_codec == null) {
+      _codec = message<OneOfParent, OneOfParentInput>((obj, w, opts = {}) => {
+        if (opts.lengthDelimited !== false) {
+          w.fork()
+        }
+
+        if (obj.child != null) {
+          w.uint32(10)
+          OneOfMessage.codec().encode(obj.child, w)
+        }
+
+        if (opts.lengthDelimited !== false) {
+          w.ldelim()
+        }
+      }, (r, length, opts = {}) => {
+        const obj: any = {}
+
+        const end = length == null ? r.len : r.pos + length
+
+        while (r.pos < end) {
+          const tag = r.uint32()
+
+          switch (tag >>> 3) {
+            case 1: {
+              obj.child = OneOfMessage.codec().decode(r, r.uint32(), {
+                limits: opts.limits?.child
+              })
+              break
+            }
+            default: {
+              r.skipType(tag & 7)
+              break
+            }
+          }
+        }
+
+        return obj
+      }, function * (r, length, prefix, opts = {}) {
+        const end = length == null ? r.len : r.pos + length
+
+        if (prefix !== '.') {
+          yield {
+            field: prefix.endsWith('.') ? prefix.substring(0, prefix.length - 1) : prefix,
+            type: 'start',
+            message: 'OneOfParent'
+          }
+        }
+
+        while (r.pos < end) {
+          const tag = r.uint32()
+
+          switch (tag >>> 3) {
+            case 1: {
+              yield * OneOfMessage.codec().stream(r, r.uint32(), `${prefix}child.`, {
+                limits: opts.limits?.child
+              })
+
+              break
+            }
+            default: {
+              r.skipType(tag & 7)
+              break
+            }
+          }
+        }
+
+        if (prefix !== '.') {
+          yield {
+            field: prefix.endsWith('.') ? prefix.substring(0, prefix.length - 1) : prefix,
+            type: 'end',
+            message: 'OneOfParent'
+          }
+        }
+      })
+    }
+
+    return _codec
+  }
+
+  export interface OneOfParentChildMessageStart {
+    field: '.child'
+    type: 'start'
+  }
+
+  export interface OneOfParentChildMessageEnd {
+    field: '.child'
+    type: 'end'
+  }
+
+  export interface OneOfParentChildFieldOneFieldEvent {
+    field: '.child.fieldOne'
+    value: string
+  }
+
+  export interface OneOfParentChildFieldTwoFieldEvent {
+    field: '.child.fieldTwo'
+    value: string
+  }
+
+  export interface OneOfParentChildFieldThreeFieldEvent {
+    field: '.child.fieldThree'
+    value: EnumType
+  }
+
+  export interface OneOfParentChildFieldFourFieldEvent {
+    field: '.child.fieldFour'
+    value: EnumType
+  }
+
+  export interface OneOfParentChildFieldFiveFieldEvent {
+    field: '.child.fieldFive'
+    value: string
+  }
+
+  export interface OneOfParentChildFieldSixMessageStart {
+    field: '.child.fieldSix'
+    type: 'start'
+  }
+
+  export interface OneOfParentChildFieldSixMessageEnd {
+    field: '.child.fieldSix'
+    type: 'end'
+  }
+
+  export interface OneOfParentChildFieldSixFooFieldEvent {
+    field: '.child.fieldSix.foo'
+    value: string
+  }
+
+  export interface OneOfParentChildFieldSixBarFieldEvent {
+    field: '.child.fieldSix.bar'
+    value: number
+  }
+
+  export interface OneOfParentChildFieldSevenFieldEvent {
+    field: '.child.fieldSeven'
+    value: string
+  }
+
+  export function encode (obj: OneOfParentInput): Uint8Array<ArrayBuffer> {
+    return encodeMessage(obj, OneOfParent.codec())
+  }
+
+  export function decode (buf: Uint8Array | Uint8ArrayList, opts?: DecodeOptions<OneOfParent>): OneOfParent {
+    return decodeMessage(buf, OneOfParent.codec(), opts)
+  }
+
+  export function stream (buf: Uint8Array | Uint8ArrayList, opts?: DecodeOptions<OneOfParent>): Generator<OneOfParentChildMessageStart | OneOfParentChildMessageEnd | OneOfParentChildFieldOneFieldEvent | OneOfParentChildFieldTwoFieldEvent | OneOfParentChildFieldThreeFieldEvent | OneOfParentChildFieldFourFieldEvent | OneOfParentChildFieldFiveFieldEvent | OneOfParentChildFieldSixMessageStart | OneOfParentChildFieldSixMessageEnd | OneOfParentChildFieldSixFooFieldEvent | OneOfParentChildFieldSixBarFieldEvent | OneOfParentChildFieldSevenFieldEvent> {
+    return streamMessage(buf, OneOfParent.codec(), opts)
   }
 }
