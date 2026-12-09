@@ -63,8 +63,8 @@ export namespace Peer {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           addresses: [],
           protocols: [],
           metadata: []
@@ -340,8 +340,8 @@ export namespace Address {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
-        const obj: any = {
+      }, (r, length, _opts, target) => {
+        const obj: any = target ?? {
           multiaddr: uint8ArrayAlloc(0)
         }
 
@@ -472,8 +472,8 @@ export namespace Metadata {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
-        const obj: any = {
+      }, (r, length, _opts, target) => {
+        const obj: any = target ?? {
           key: '',
           value: uint8ArrayAlloc(0)
         }

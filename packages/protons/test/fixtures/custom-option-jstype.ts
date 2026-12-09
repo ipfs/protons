@@ -58,8 +58,8 @@ export namespace CustomOptionNumber {
           if (opts.lengthDelimited !== false) {
             w.ldelim()
           }
-        }, (r, length) => {
-          const obj: any = {
+        }, (r, length, _opts, target) => {
+          const obj: any = target ?? {
             key: 0,
             value: 0
           }
@@ -218,8 +218,8 @@ export namespace CustomOptionNumber {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           num: 0,
           i64: 0,
           ui64: 0,
@@ -523,8 +523,8 @@ export namespace CustomOptionString {
           if (opts.lengthDelimited !== false) {
             w.ldelim()
           }
-        }, (r, length) => {
-          const obj: any = {
+        }, (r, length, _opts, target) => {
+          const obj: any = target ?? {
             key: '',
             value: ''
           }
@@ -683,8 +683,8 @@ export namespace CustomOptionString {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           num: 0,
           i64: '',
           ui64: '',

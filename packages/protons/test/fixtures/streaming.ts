@@ -44,8 +44,8 @@ export namespace MessageWithArrayField {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           arr: []
         }
 
@@ -202,8 +202,8 @@ export namespace NestedMessage {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
-        const obj: any = {
+      }, (r, length, _opts, target) => {
+        const obj: any = target ?? {
           nestedValue: ''
         }
 
@@ -318,8 +318,8 @@ export namespace MessageWithNestedMessage {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           field1: false
         }
 
@@ -336,7 +336,7 @@ export namespace MessageWithNestedMessage {
             case 2: {
               obj.nestedMessage = NestedMessage.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.nestedMessage
-              })
+              }, obj.nestedMessage)
               break
             }
             default: {
@@ -462,8 +462,8 @@ export namespace MessageWithDeeplyNestedMessage {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           field1: false
         }
 
@@ -480,7 +480,7 @@ export namespace MessageWithDeeplyNestedMessage {
             case 2: {
               obj.nestedMessage = MessageWithNestedMessage.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.nestedMessage
-              })
+              }, obj.nestedMessage)
               break
             }
             default: {
@@ -623,8 +623,8 @@ export namespace MessageWithRepeatedMessage {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           field1: false,
           nestedMessages: []
         }
@@ -803,8 +803,8 @@ export namespace MessageWithMapMessage {
           if (opts.lengthDelimited !== false) {
             w.ldelim()
           }
-        }, (r, length, opts = {}) => {
-          const obj: any = {
+        }, (r, length, opts = {}, target) => {
+          const obj: any = target ?? {
             key: ''
           }
 
@@ -821,7 +821,7 @@ export namespace MessageWithMapMessage {
               case 2: {
                 obj.value = NestedMessage.codec().decode(r, r.uint32(), {
                   limits: opts.limits?.value
-                })
+                }, obj.value)
                 break
               }
               default: {
@@ -938,8 +938,8 @@ export namespace MessageWithMapMessage {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           field1: false,
           nestedMessages: new Map<string, NestedMessage>()
         }
@@ -1118,8 +1118,8 @@ export namespace MessageWithPrimitiveMap {
           if (opts.lengthDelimited !== false) {
             w.ldelim()
           }
-        }, (r, length) => {
-          const obj: any = {
+        }, (r, length, _opts, target) => {
+          const obj: any = target ?? {
             key: '',
             value: ''
           }
@@ -1242,8 +1242,8 @@ export namespace MessageWithPrimitiveMap {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           field1: false,
           nestedStrings: new Map<string, string>()
         }
@@ -1417,8 +1417,8 @@ export namespace MessageWithRepeatedEnums {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           field1: false,
           enums: []
         }

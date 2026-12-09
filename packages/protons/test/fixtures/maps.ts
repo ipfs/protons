@@ -59,8 +59,8 @@ export namespace SubMessage {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           foo: '',
           bar: []
         }
@@ -237,8 +237,8 @@ export namespace MapTypes {
           if (opts.lengthDelimited !== false) {
             w.ldelim()
           }
-        }, (r, length) => {
-          const obj: any = {
+        }, (r, length, _opts, target) => {
+          const obj: any = target ?? {
             key: '',
             value: ''
           }
@@ -370,8 +370,8 @@ export namespace MapTypes {
           if (opts.lengthDelimited !== false) {
             w.ldelim()
           }
-        }, (r, length) => {
-          const obj: any = {
+        }, (r, length, _opts, target) => {
+          const obj: any = target ?? {
             key: 0,
             value: 0
           }
@@ -503,8 +503,8 @@ export namespace MapTypes {
           if (opts.lengthDelimited !== false) {
             w.ldelim()
           }
-        }, (r, length) => {
-          const obj: any = {
+        }, (r, length, _opts, target) => {
+          const obj: any = target ?? {
             key: false,
             value: false
           }
@@ -636,8 +636,8 @@ export namespace MapTypes {
           if (opts.lengthDelimited !== false) {
             w.ldelim()
           }
-        }, (r, length, opts = {}) => {
-          const obj: any = {
+        }, (r, length, opts = {}, target) => {
+          const obj: any = target ?? {
             key: ''
           }
 
@@ -654,7 +654,7 @@ export namespace MapTypes {
               case 2: {
                 obj.value = SubMessage.codec().decode(r, r.uint32(), {
                   limits: opts.limits?.value
-                })
+                }, obj.value)
                 break
               }
               default: {
@@ -786,8 +786,8 @@ export namespace MapTypes {
           if (opts.lengthDelimited !== false) {
             w.ldelim()
           }
-        }, (r, length) => {
-          const obj: any = {
+        }, (r, length, _opts, target) => {
+          const obj: any = target ?? {
             key: '',
             value: EnumValue.NO_VALUE
           }
@@ -933,8 +933,8 @@ export namespace MapTypes {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           stringMap: new Map<string, string>(),
           intMap: new Map<number, number>(),
           boolMap: new Map<boolean, boolean>(),

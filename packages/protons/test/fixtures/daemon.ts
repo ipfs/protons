@@ -117,8 +117,8 @@ export namespace Request {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           type: Type.IDENTIFY
         }
 
@@ -135,49 +135,49 @@ export namespace Request {
             case 2: {
               obj.connect = ConnectRequest.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.connect
-              })
+              }, obj.connect)
               break
             }
             case 3: {
               obj.streamOpen = StreamOpenRequest.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.streamOpen
-              })
+              }, obj.streamOpen)
               break
             }
             case 4: {
               obj.streamHandler = StreamHandlerRequest.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.streamHandler
-              })
+              }, obj.streamHandler)
               break
             }
             case 5: {
               obj.dht = DHTRequest.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.dht
-              })
+              }, obj.dht)
               break
             }
             case 6: {
               obj.connManager = ConnManagerRequest.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.connManager
-              })
+              }, obj.connManager)
               break
             }
             case 7: {
               obj.disconnect = DisconnectRequest.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.disconnect
-              })
+              }, obj.disconnect)
               break
             }
             case 8: {
               obj.pubsub = PSRequest.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.pubsub
-              })
+              }, obj.pubsub)
               break
             }
             case 9: {
               obj.peerStore = PeerstoreRequest.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.peerStore
-              })
+              }, obj.peerStore)
               break
             }
             default: {
@@ -611,8 +611,8 @@ export namespace Response {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           type: Type.OK,
           peers: []
         }
@@ -630,25 +630,25 @@ export namespace Response {
             case 2: {
               obj.error = ErrorResponse.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.error
-              })
+              }, obj.error)
               break
             }
             case 3: {
               obj.streamInfo = StreamInfo.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.streamInfo
-              })
+              }, obj.streamInfo)
               break
             }
             case 4: {
               obj.identify = IdentifyResponse.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.identify
-              })
+              }, obj.identify)
               break
             }
             case 5: {
               obj.dht = DHTResponse.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.dht
-              })
+              }, obj.dht)
               break
             }
             case 6: {
@@ -664,13 +664,13 @@ export namespace Response {
             case 7: {
               obj.pubsub = PSResponse.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.pubsub
-              })
+              }, obj.pubsub)
               break
             }
             case 8: {
               obj.peerStore = PeerstoreResponse.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.peerStore
-              })
+              }, obj.peerStore)
               break
             }
             default: {
@@ -1027,8 +1027,8 @@ export namespace IdentifyResponse {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           id: uint8ArrayAlloc(0),
           addrs: []
         }
@@ -1186,8 +1186,8 @@ export namespace ConnectRequest {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           peer: uint8ArrayAlloc(0),
           addrs: []
         }
@@ -1361,8 +1361,8 @@ export namespace StreamOpenRequest {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           peer: uint8ArrayAlloc(0),
           proto: []
         }
@@ -1529,8 +1529,8 @@ export namespace StreamHandlerRequest {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           addr: uint8ArrayAlloc(0),
           proto: []
         }
@@ -1672,8 +1672,8 @@ export namespace ErrorResponse {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
-        const obj: any = {
+      }, (r, length, _opts, target) => {
+        const obj: any = target ?? {
           msg: ''
         }
 
@@ -1795,8 +1795,8 @@ export namespace StreamInfo {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
-        const obj: any = {
+      }, (r, length, _opts, target) => {
+        const obj: any = target ?? {
           peer: uint8ArrayAlloc(0),
           addr: uint8ArrayAlloc(0),
           proto: ''
@@ -2010,8 +2010,8 @@ export namespace DHTRequest {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
-        const obj: any = {
+      }, (r, length, _opts, target) => {
+        const obj: any = target ?? {
           type: Type.FIND_PEER
         }
 
@@ -2247,8 +2247,8 @@ export namespace DHTResponse {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           type: Type.BEGIN
         }
 
@@ -2265,7 +2265,7 @@ export namespace DHTResponse {
             case 2: {
               obj.peer = PeerInfo.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.peer
-              })
+              }, obj.peer)
               break
             }
             case 3: {
@@ -2415,8 +2415,8 @@ export namespace PeerInfo {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           id: uint8ArrayAlloc(0),
           addrs: []
         }
@@ -2597,8 +2597,8 @@ export namespace ConnManagerRequest {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
-        const obj: any = {
+      }, (r, length, _opts, target) => {
+        const obj: any = target ?? {
           type: Type.TAG_PEER
         }
 
@@ -2754,8 +2754,8 @@ export namespace DisconnectRequest {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
-        const obj: any = {
+      }, (r, length, _opts, target) => {
+        const obj: any = target ?? {
           peer: uint8ArrayAlloc(0)
         }
 
@@ -2897,8 +2897,8 @@ export namespace PSRequest {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
-        const obj: any = {
+      }, (r, length, _opts, target) => {
+        const obj: any = target ?? {
           type: Type.GET_TOPICS
         }
 
@@ -3075,8 +3075,8 @@ export namespace PSMessage {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           topicIDs: []
         }
 
@@ -3292,8 +3292,8 @@ export namespace PSResponse {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           topics: [],
           peerIDs: []
         }
@@ -3483,8 +3483,8 @@ export namespace PeerstoreRequest {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           type: Type.INVALID,
           protos: []
         }
@@ -3651,8 +3651,8 @@ export namespace PeerstoreResponse {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           protos: []
         }
 
@@ -3665,7 +3665,7 @@ export namespace PeerstoreResponse {
             case 1: {
               obj.peer = PeerInfo.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.peer
-              })
+              }, obj.peer)
               break
             }
             case 2: {

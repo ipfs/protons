@@ -37,8 +37,8 @@ export namespace SubSubMessage {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           foo: []
         }
 
@@ -204,8 +204,8 @@ export namespace SubMessage {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           foo: [],
           messages: []
         }
@@ -231,7 +231,7 @@ export namespace SubMessage {
             case 3: {
               obj.message = SubSubMessage.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.message
-              })
+              }, obj.message)
               break
             }
             case 4: {
@@ -478,8 +478,8 @@ export namespace RepeatedTypes {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           number: [],
           limitedNumber: [],
           messages: []
@@ -536,7 +536,7 @@ export namespace RepeatedTypes {
             case 4: {
               obj.message = SubMessage.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.message
-              })
+              }, obj.message)
               break
             }
             case 5: {

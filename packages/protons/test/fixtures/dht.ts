@@ -56,8 +56,8 @@ export namespace Record {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
-        const obj: any = {}
+      }, (r, length, _opts, target) => {
+        const obj: any = target ?? {}
 
         const end = length == null ? r.len : r.pos + length
 
@@ -306,8 +306,8 @@ export namespace Message {
           if (opts.lengthDelimited !== false) {
             w.ldelim()
           }
-        }, (r, length, opts = {}) => {
-          const obj: any = {
+        }, (r, length, opts = {}, target) => {
+          const obj: any = target ?? {
             addrs: []
           }
 
@@ -484,8 +484,8 @@ export namespace Message {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           closerPeers: [],
           providerPeers: []
         }
