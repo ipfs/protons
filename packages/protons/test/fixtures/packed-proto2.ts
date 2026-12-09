@@ -138,8 +138,8 @@ export namespace Proto2DefaultPackedTypes {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           doubles: [],
           floats: [],
           int32s: [],
@@ -798,8 +798,8 @@ export namespace Proto2PackedTypes {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           doubles: [],
           floats: [],
           int32s: [],
@@ -1549,8 +1549,8 @@ export namespace Proto2ExpandedTypes {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           doubles: [],
           floats: [],
           int32s: [],

@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+message MergeLeaf {
+  repeated uint32 values = 1;
+  string label = 2;
+}
+
+message MergeInner {
+  repeated string items = 1;
+  string name = 2;
+  uint32 count = 3;
+  MergeLeaf leaf = 4;
+  map<string, MergeLeaf> leaves = 5;
+}
+
+message MergeOuter {
+  MergeInner inner = 1;
+  repeated MergeInner list = 2;
+
+  oneof choice {
+    MergeLeaf leafChoice = 3;
+    string text = 4;
+  }
+}

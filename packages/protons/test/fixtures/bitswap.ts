@@ -101,8 +101,8 @@ export namespace Message {
             if (opts.lengthDelimited !== false) {
               w.ldelim()
             }
-          }, (r, length) => {
-            const obj: any = {
+          }, (r, length, _opts, target) => {
+            const obj: any = target ?? {
               block: uint8ArrayAlloc(0),
               priority: 0,
               wantType: WantType.Block,
@@ -275,8 +275,8 @@ export namespace Message {
           if (opts.lengthDelimited !== false) {
             w.ldelim()
           }
-        }, (r, length, opts = {}) => {
-          const obj: any = {
+        }, (r, length, opts = {}, target) => {
+          const obj: any = target ?? {
             entries: [],
             full: false
           }
@@ -468,8 +468,8 @@ export namespace Message {
           if (opts.lengthDelimited !== false) {
             w.ldelim()
           }
-        }, (r, length) => {
-          const obj: any = {
+        }, (r, length, _opts, target) => {
+          const obj: any = target ?? {
             prefix: uint8ArrayAlloc(0),
             data: uint8ArrayAlloc(0)
           }
@@ -617,8 +617,8 @@ export namespace Message {
           if (opts.lengthDelimited !== false) {
             w.ldelim()
           }
-        }, (r, length) => {
-          const obj: any = {
+        }, (r, length, _opts, target) => {
+          const obj: any = target ?? {
             cid: uint8ArrayAlloc(0),
             type: BlockPresenceType.Have
           }
@@ -760,8 +760,8 @@ export namespace Message {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           blocks: [],
           payload: [],
           blockPresences: [],
@@ -777,7 +777,7 @@ export namespace Message {
             case 1: {
               obj.wantlist = Message.Wantlist.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.wantlist
-              })
+              }, obj.wantlist)
               break
             }
             case 2: {

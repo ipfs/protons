@@ -68,7 +68,7 @@ export interface DecodeOptions<T> {
 }
 
 export interface DecodeFunction<T> {
-  (reader: Reader, length?: number, opts?: DecodeOptions<T>): T
+  (reader: Reader, length?: number, opts?: DecodeOptions<T>, target?: T): T
 }
 
 export interface StreamFunction<T> {

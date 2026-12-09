@@ -191,7 +191,10 @@ ${indent}                  value: opts.limits?.${field.name}$value
 ${indent}              }`
     }
 
-    return `${this.jsType.decode}.codec().decode(${reader}, ${reader}.uint32()${opts})`
+    // https://protobuf.dev/programming-guides/encoding/#last-one-wins
+    const target = field instanceof MessageField ? `, obj.${field.name}` : ''
+
+    return `${this.jsType.decode}.codec().decode(${reader}, ${reader}.uint32()${opts}${target})`
   }
 
   getStreamingDecoder (field: Field, prefix: string, indent: '', reader = 'r'): string {
@@ -316,8 +319,8 @@ export interface ${this.pbType}Input {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length${decodeOpts}) => {
-        const obj: any = {${this.createDefaultObject()}}
+      }, (r, length${decodeOpts === '' ? ', _opts' : decodeOpts}, target) => {
+        const obj: any = target ?? {${this.createDefaultObject()}}
 
         const end = length == null ? r.len : r.pos + length
 
