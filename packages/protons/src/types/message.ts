@@ -120,8 +120,9 @@ export class Message implements Type {
       }
     }
 
-    // reverse order of oneofs as spec says last field overwrites all others
-    this.oneOfs = Object.values(def.oneofs).map(({ oneof }) => oneof.reverse())
+    // reversed so the encoder keeps the last declared member, copied so each
+    // field's `oneof` stays in declaration order
+    this.oneOfs = Object.values(def.oneofs).map(({ oneof }) => [...oneof].reverse())
   }
 
   init (): void {
@@ -283,7 +284,6 @@ export interface ${this.pbType}Input {
     }
 
     const enforceOneOfEncoding = this.createOneOfEncoding()
-    const enforceOneOfDecoding = this.createOneOfDecoding()
     const streamEvents = this.getStreamEvents()
 
     const encodeFields = this.fields.map(field => field.getEncoder(this))
@@ -331,7 +331,7 @@ export interface ${this.pbType}Input {
             }
           }
         }
-${enforceOneOfDecoding === '' ? '' : `${enforceOneOfDecoding}\n`}
+
         return obj
       }, function * (r, length, prefix${decodeOpts}) {
         ${this.createLimitObject()}const end = length == null ? r.len : r.pos + length
@@ -417,28 +417,6 @@ ${oneOfs}`
     }
 
     return oneOfs
-  }
-
-  private createOneOfDecoding (): string {
-    return this.oneOfs.map(fields => {
-      if (fields.length < 2) {
-        return ''
-      }
-
-      let oneOf = ''
-
-      for (const name of fields) {
-        oneOf += `
-        if (obj.${name} != null) {
-${fields
-  .filter(field => field !== name)
-  .map(name => `          delete obj.${name}`).join('\n')}
-        }
-`
-      }
-
-      return oneOf.trimEnd()
-    }).join('\n').trimEnd()
   }
 
   createDefaultObject (indent = ''): string {
