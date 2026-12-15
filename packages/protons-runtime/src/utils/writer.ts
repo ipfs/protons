@@ -17,25 +17,26 @@ interface WriterOperation<T> {
  * @classdesc Scheduled writer operation
  */
 class Op<T> {
+  // declared only, so constructing one runs no field initializers
   /**
    * Function to call
    */
-  public fn: WriterOperation<T>
+  declare public fn: WriterOperation<T>
 
   /**
    * Value byte length
    */
-  public len: number
+  declare public len: number
 
   /**
    * Next operation
    */
-  public next?: Op<any>
+  declare public next?: Op<any>
 
   /**
    * Value to write
    */
-  public val: T
+  declare public val: T
 
   constructor (fn: WriterOperation<T>, len: number, val: T) {
     this.fn = fn
@@ -55,22 +56,22 @@ class State {
   /**
    * Current head
    */
-  public head: Op<any>
+  declare public head: Op<any>
 
   /**
    * Current tail
    */
-  public tail: Op<any>
+  declare public tail: Op<any>
 
   /**
    * Current buffer length
    */
-  public len: number
+  declare public len: number
 
   /**
    * Next state
    */
-  public next?: State
+  declare public next?: State
 
   constructor (writer: Uint8ArrayWriter) {
     this.head = writer.head
@@ -104,22 +105,22 @@ class Uint8ArrayWriter implements Writer {
   /**
    * Current length
    */
-  public len: number
+  declare public len: number
 
   /**
    * Operations head
    */
-  public head: Op<any>
+  declare public head: Op<any>
 
   /**
    * Operations tail
    */
-  public tail: Op<any>
+  declare public tail: Op<any>
 
   /**
    * Linked forked states
    */
-  public states?: any
+  declare public states?: any
 
   constructor () {
     this.len = 0
@@ -422,16 +423,26 @@ function writeVarint32 (val: number, buf: Uint8Array, pos: number): void {
 /**
  * Constructs a new varint writer operation instance.
  *
+ * Not a subclass of `Op`: one is created for every tag and length prefix, and
+ * constructing it through `super()` is slow. `fn` is on the prototype, as in
+ * protobuf.js
+ *
  * @classdesc Scheduled varint writer operation
  */
-class VarintOp extends Op<number> {
-  public next?: Op<any>
+class VarintOp {
+  declare public fn: WriterOperation<number>
+  declare public len: number
+  declare public next?: Op<any>
+  declare public val: number
 
   constructor (len: number, val: number) {
-    super(writeVarint32, len, val)
+    this.len = len
     this.next = undefined
+    this.val = val
   }
 }
+
+VarintOp.prototype.fn = writeVarint32
 
 function writeVarint64 (val: LongBits, buf: Uint8Array, pos: number): void {
   while (val.hi !== 0) {
