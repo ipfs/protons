@@ -142,8 +142,7 @@ class Uint8ArrayWriter implements Writer {
    * Writes an unsigned 32 bit value as a varint
    */
   uint32 (value: number): this {
-    // here, the call to this.push has been inlined and a varint specific op is used.
-    // uint32 is by far the most frequently used operation and benefits significantly from this.
+    // inlines this._push and uses VarintOp, since uint32 is by far the most frequent write
     this.len += (this.tail = this.tail.next = new VarintOp(
       (value = value >>> 0) <
                 128
@@ -422,7 +421,7 @@ function writeVarint32 (val: number, buf: Uint8Array, pos: number): void {
 /**
  * Constructs a new varint writer operation instance.
  *
- * Not a subclass of `Op`: one is created for every 32-bit varint write, and
+ * Not a subclass of `Op`: one is created per `uint32()` call, and
  * constructing it through `super()` is slow.
  *
  * @classdesc Scheduled varint writer operation
