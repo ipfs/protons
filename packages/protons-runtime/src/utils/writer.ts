@@ -20,22 +20,22 @@ class Op<T> {
   /**
    * Function to call
    */
-  declare public fn: WriterOperation<T>
+  public fn: WriterOperation<T>
 
   /**
    * Value byte length
    */
-  declare public len: number
+  public len: number
 
   /**
    * Next operation
    */
-  declare public next?: Op<any>
+  public next?: Op<any>
 
   /**
    * Value to write
    */
-  declare public val: T
+  public val: T
 
   constructor (fn: WriterOperation<T>, len: number, val: T) {
     this.fn = fn
@@ -55,22 +55,22 @@ class State {
   /**
    * Current head
    */
-  declare public head: Op<any>
+  public head: Op<any>
 
   /**
    * Current tail
    */
-  declare public tail: Op<any>
+  public tail: Op<any>
 
   /**
    * Current buffer length
    */
-  declare public len: number
+  public len: number
 
   /**
    * Next state
    */
-  declare public next?: State
+  public next?: State
 
   constructor (writer: Uint8ArrayWriter) {
     this.head = writer.head
@@ -104,22 +104,22 @@ class Uint8ArrayWriter implements Writer {
   /**
    * Current length
    */
-  declare public len: number
+  public len: number
 
   /**
    * Operations head
    */
-  declare public head: Op<any>
+  public head: Op<any>
 
   /**
    * Operations tail
    */
-  declare public tail: Op<any>
+  public tail: Op<any>
 
   /**
    * Linked forked states
    */
-  declare public states?: any
+  public states?: any
 
   constructor () {
     this.len = 0
@@ -428,16 +428,13 @@ function writeVarint32 (val: number, buf: Uint8Array, pos: number): void {
  * @classdesc Scheduled varint writer operation
  */
 class VarintOp implements Op<number> {
-  declare public fn: WriterOperation<number>
-  declare public len: number
-  declare public next?: Op<any>
-  declare public val: number
-
-  static {
-    this.prototype.fn = writeVarint32
-  }
+  public fn: WriterOperation<number>
+  public len: number
+  public next?: Op<any>
+  public val: number
 
   constructor (len: number, val: number) {
+    this.fn = writeVarint32
     this.len = len
     this.next = undefined
     this.val = val
