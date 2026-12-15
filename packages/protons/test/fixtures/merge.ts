@@ -692,10 +692,20 @@ export namespace MergeOuter {
               obj.leafChoice = MergeLeaf.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.leafChoice
               }, obj.leafChoice)
+
+              if (obj.text != null) {
+                delete obj.text
+              }
+
               break
             }
             case 4: {
               obj.text = r.string()
+
+              if (obj.leafChoice != null) {
+                delete obj.leafChoice
+              }
+
               break
             }
             default: {
@@ -703,14 +713,6 @@ export namespace MergeOuter {
               break
             }
           }
-        }
-
-        if (obj.text != null) {
-          delete obj.leafChoice
-        }
-
-        if (obj.leafChoice != null) {
-          delete obj.text
         }
 
         return obj
