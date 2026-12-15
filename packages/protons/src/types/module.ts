@@ -3,9 +3,9 @@ import { Enum, isEnumDef } from './enum.ts'
 import { Message } from './message.ts'
 import { Primitive } from './primitive.ts'
 import type { EnumDef } from './enum.ts'
+import type { Type, TypeCodec } from './index.ts'
 import type { MessageDef } from './message.ts'
 import type { Flags } from '../index.ts'
-import type { Type, TypeCodec } from './index.ts'
 
 const types: Record<string, TypeCodec> = {
   bool: {
