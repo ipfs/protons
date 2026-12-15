@@ -427,11 +427,15 @@ function writeVarint32 (val: number, buf: Uint8Array, pos: number): void {
  *
  * @classdesc Scheduled varint writer operation
  */
-class VarintOp {
+class VarintOp implements Op<number> {
   declare public fn: WriterOperation<number>
   declare public len: number
   declare public next?: Op<any>
   declare public val: number
+
+  static {
+    this.prototype.fn = writeVarint32
+  }
 
   constructor (len: number, val: number) {
     this.len = len
@@ -439,8 +443,6 @@ class VarintOp {
     this.val = val
   }
 }
-
-VarintOp.prototype.fn = writeVarint32
 
 function writeVarint64 (val: LongBits, buf: Uint8Array, pos: number): void {
   while (val.hi !== 0) {
