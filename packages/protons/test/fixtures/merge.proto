@@ -22,3 +22,7 @@ message MergeOuter {
     string text = 4;
   }
 }
+
+message MergeWrap {
+  MergeOuter outer = 1;
+}

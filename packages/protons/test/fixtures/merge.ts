@@ -992,3 +992,303 @@ export namespace MergeOuter {
     return streamMessage(buf, MergeOuter.codec(), opts)
   }
 }
+
+export interface MergeWrap {
+  outer?: MergeOuter
+}
+
+export interface MergeWrapInput {
+  outer?: MergeOuterInput
+}
+
+export namespace MergeWrap {
+  let _codec: Codec<MergeWrap, MergeWrapInput>
+
+  export const codec = (): Codec<MergeWrap, MergeWrapInput> => {
+    if (_codec == null) {
+      _codec = message<MergeWrap, MergeWrapInput>((obj, w, opts = {}) => {
+        if (opts.lengthDelimited !== false) {
+          w.fork()
+        }
+
+        if (obj.outer != null) {
+          w.uint32(10)
+          MergeOuter.codec().encode(obj.outer, w)
+        }
+
+        if (opts.lengthDelimited !== false) {
+          w.ldelim()
+        }
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {}
+
+        const end = length == null ? r.len : r.pos + length
+
+        while (r.pos < end) {
+          const tag = r.uint32()
+
+          switch (tag >>> 3) {
+            case 1: {
+              obj.outer = MergeOuter.codec().decode(r, r.uint32(), {
+                limits: opts.limits?.outer
+              }, obj.outer)
+              break
+            }
+            default: {
+              r.skipType(tag & 7)
+              break
+            }
+          }
+        }
+
+        return obj
+      }, function * (r, length, prefix, opts = {}) {
+        const end = length == null ? r.len : r.pos + length
+
+        if (prefix !== '.') {
+          yield {
+            field: prefix.endsWith('.') ? prefix.substring(0, prefix.length - 1) : prefix,
+            type: 'start',
+            message: 'MergeWrap'
+          }
+        }
+
+        while (r.pos < end) {
+          const tag = r.uint32()
+
+          switch (tag >>> 3) {
+            case 1: {
+              yield * MergeOuter.codec().stream(r, r.uint32(), `${prefix}outer.`, {
+                limits: opts.limits?.outer
+              })
+
+              break
+            }
+            default: {
+              r.skipType(tag & 7)
+              break
+            }
+          }
+        }
+
+        if (prefix !== '.') {
+          yield {
+            field: prefix.endsWith('.') ? prefix.substring(0, prefix.length - 1) : prefix,
+            type: 'end',
+            message: 'MergeWrap'
+          }
+        }
+      })
+    }
+
+    return _codec
+  }
+
+  export interface MergeWrapOuterMessageStart {
+    field: '.outer'
+    type: 'start'
+  }
+
+  export interface MergeWrapOuterMessageEnd {
+    field: '.outer'
+    type: 'end'
+  }
+
+  export interface MergeWrapOuterInnerMessageStart {
+    field: '.outer.inner'
+    type: 'start'
+  }
+
+  export interface MergeWrapOuterInnerMessageEnd {
+    field: '.outer.inner'
+    type: 'end'
+  }
+
+  export interface MergeWrapOuterInnerItemsFieldEvent {
+    field: '.outer.inner.items[]'
+    index: number
+    value: string
+  }
+
+  export interface MergeWrapOuterInnerNameFieldEvent {
+    field: '.outer.inner.name'
+    value: string
+  }
+
+  export interface MergeWrapOuterInnerCountFieldEvent {
+    field: '.outer.inner.count'
+    value: number
+  }
+
+  export interface MergeWrapOuterInnerLeafMessageStart {
+    field: '.outer.inner.leaf'
+    type: 'start'
+  }
+
+  export interface MergeWrapOuterInnerLeafMessageEnd {
+    field: '.outer.inner.leaf'
+    type: 'end'
+  }
+
+  export interface MergeWrapOuterInnerLeafValuesFieldEvent {
+    field: '.outer.inner.leaf.values[]'
+    index: number
+    value: number
+  }
+
+  export interface MergeWrapOuterInnerLeafLabelFieldEvent {
+    field: '.outer.inner.leaf.label'
+    value: string
+  }
+
+  export interface MergeWrapOuterInnerLeavesValuesFieldEvent {
+    field: '.outer.inner.leaves{}.values[]'
+    index: number
+    value: MergeLeaf
+    key: string
+  }
+
+  export interface MergeWrapOuterInnerLeavesLabelFieldEvent {
+    field: '.outer.inner.leaves{}.label'
+    value: MergeLeaf
+    key: string
+  }
+
+  export interface MergeWrapOuterInnerLeavesMessageStartEvent {
+    field: '.outer.inner.leaves{}'
+    key: string
+    type: 'start'
+    message: string
+  }
+
+  export interface MergeWrapOuterInnerLeavesMessageEndEvent {
+    field: '.outer.inner.leaves{}'
+    key: string
+    type: 'end'
+    message: string
+  }
+
+  export interface MergeWrapOuterListItemsFieldEvent {
+    field: '.outer.list[].items[]'
+    index: number
+    value: string
+  }
+
+  export interface MergeWrapOuterListNameFieldEvent {
+    field: '.outer.list[].name'
+    value: string
+    index: number
+  }
+
+  export interface MergeWrapOuterListCountFieldEvent {
+    field: '.outer.list[].count'
+    value: number
+    index: number
+  }
+
+  export interface MergeWrapOuterListLeafMessageStart {
+    field: '.outer.list[].leaf'
+    type: 'start'
+    index: number
+  }
+
+  export interface MergeWrapOuterListLeafMessageEnd {
+    field: '.outer.list[].leaf'
+    type: 'end'
+    index: number
+  }
+
+  export interface MergeWrapOuterListLeafValuesFieldEvent {
+    field: '.outer.list[].leaf.values[]'
+    index: number
+    value: number
+  }
+
+  export interface MergeWrapOuterListLeafLabelFieldEvent {
+    field: '.outer.list[].leaf.label'
+    value: string
+    index: number
+  }
+
+  export interface MergeWrapOuterListLeavesValuesFieldEvent {
+    field: '.outer.list[].leaves{}.values[]'
+    index: number
+    value: MergeLeaf
+    key: string
+  }
+
+  export interface MergeWrapOuterListLeavesLabelFieldEvent {
+    field: '.outer.list[].leaves{}.label'
+    value: MergeLeaf
+    key: string
+    index: number
+  }
+
+  export interface MergeWrapOuterListLeavesMessageStartEvent {
+    field: '.outer.list[].leaves{}'
+    key: string
+    type: 'start'
+    message: string
+    index: number
+  }
+
+  export interface MergeWrapOuterListLeavesMessageEndEvent {
+    field: '.outer.list[].leaves{}'
+    key: string
+    type: 'end'
+    message: string
+    index: number
+  }
+
+  export interface MergeWrapOuterListMessageStartEvent {
+    field: '.outer.list[]'
+    index: number
+    type: 'start'
+    message: string
+  }
+
+  export interface MergeWrapOuterListMessageEndEvent {
+    field: '.outer.list[]'
+    index: number
+    type: 'end'
+    message: string
+  }
+
+  export interface MergeWrapOuterLeafChoiceMessageStart {
+    field: '.outer.leafChoice'
+    type: 'start'
+  }
+
+  export interface MergeWrapOuterLeafChoiceMessageEnd {
+    field: '.outer.leafChoice'
+    type: 'end'
+  }
+
+  export interface MergeWrapOuterLeafChoiceValuesFieldEvent {
+    field: '.outer.leafChoice.values[]'
+    index: number
+    value: number
+  }
+
+  export interface MergeWrapOuterLeafChoiceLabelFieldEvent {
+    field: '.outer.leafChoice.label'
+    value: string
+  }
+
+  export interface MergeWrapOuterTextFieldEvent {
+    field: '.outer.text'
+    value: string
+  }
+
+  export function encode (obj: MergeWrapInput): Uint8Array<ArrayBuffer> {
+    return encodeMessage(obj, MergeWrap.codec())
+  }
+
+  export function decode (buf: Uint8Array | Uint8ArrayList, opts?: DecodeOptions<MergeWrap>): MergeWrap {
+    return decodeMessage(buf, MergeWrap.codec(), opts)
+  }
+
+  export function stream (buf: Uint8Array | Uint8ArrayList, opts?: DecodeOptions<MergeWrap>): Generator<MergeWrapOuterMessageStart | MergeWrapOuterMessageEnd | MergeWrapOuterInnerMessageStart | MergeWrapOuterInnerMessageEnd | MergeWrapOuterInnerItemsFieldEvent | MergeWrapOuterInnerNameFieldEvent | MergeWrapOuterInnerCountFieldEvent | MergeWrapOuterInnerLeafMessageStart | MergeWrapOuterInnerLeafMessageEnd | MergeWrapOuterInnerLeafValuesFieldEvent | MergeWrapOuterInnerLeafLabelFieldEvent | MergeWrapOuterInnerLeavesValuesFieldEvent | MergeWrapOuterInnerLeavesLabelFieldEvent | MergeWrapOuterInnerLeavesMessageStartEvent | MergeWrapOuterInnerLeavesMessageEndEvent | MergeWrapOuterListItemsFieldEvent | MergeWrapOuterListNameFieldEvent | MergeWrapOuterListCountFieldEvent | MergeWrapOuterListLeafMessageStart | MergeWrapOuterListLeafMessageEnd | MergeWrapOuterListLeafValuesFieldEvent | MergeWrapOuterListLeafLabelFieldEvent | MergeWrapOuterListLeavesValuesFieldEvent | MergeWrapOuterListLeavesLabelFieldEvent | MergeWrapOuterListLeavesMessageStartEvent | MergeWrapOuterListLeavesMessageEndEvent | MergeWrapOuterListMessageStartEvent | MergeWrapOuterListMessageEndEvent | MergeWrapOuterLeafChoiceMessageStart | MergeWrapOuterLeafChoiceMessageEnd | MergeWrapOuterLeafChoiceValuesFieldEvent | MergeWrapOuterLeafChoiceLabelFieldEvent | MergeWrapOuterTextFieldEvent> {
+    return streamMessage(buf, MergeWrap.codec(), opts)
+  }
+}

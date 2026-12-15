@@ -1,8 +1,8 @@
 import { expect } from 'aegir/chai'
 import all from 'it-all'
 import { concat as uint8ArrayConcat } from 'uint8arrays/concat'
-import { MergeOuter } from './fixtures/merge.ts'
-import type { MergeOuterInput } from './fixtures/merge.ts'
+import { MergeOuter, MergeWrap } from './fixtures/merge.ts'
+import type { MergeOuterInput, MergeWrapInput } from './fixtures/merge.ts'
 
 /**
  * Encode each message separately and concatenate the bytes, which the
@@ -10,6 +10,10 @@ import type { MergeOuterInput } from './fixtures/merge.ts'
  */
 function concatenated (...messages: MergeOuterInput[]): Uint8Array {
   return uint8ArrayConcat(messages.map(m => MergeOuter.encode(m)))
+}
+
+function concatenatedWraps (...messages: MergeWrapInput[]): Uint8Array {
+  return uint8ArrayConcat(messages.map(m => MergeWrap.encode(m)))
 }
 
 describe('merge', () => {
@@ -66,6 +70,53 @@ describe('merge', () => {
 
     expect(decoded.leafChoice?.values).to.deep.equal([1, 2])
     expect(decoded.leafChoice?.label).to.equal('z')
+  })
+
+  it('should not merge a oneof member with an earlier copy cleared by another member', () => {
+    const buf = concatenated({
+      leafChoice: { values: [1], label: 'a' }
+    }, {
+      text: 't'
+    }, {
+      leafChoice: { values: [2] }
+    })
+
+    const decoded = MergeOuter.decode(buf)
+
+    expect(decoded.leafChoice?.values).to.deep.equal([2])
+    expect(decoded.leafChoice?.label).to.equal('')
+    expect(decoded).to.not.have.property('text')
+  })
+
+  it('should keep the oneof member that arrives last in a merged message', () => {
+    const textThenLeaf = MergeWrap.decode(concatenatedWraps({
+      outer: { text: 't' }
+    }, {
+      outer: { leafChoice: { values: [2] } }
+    }))
+
+    expect(textThenLeaf.outer?.leafChoice?.values).to.deep.equal([2])
+    expect(textThenLeaf.outer).to.not.have.property('text')
+
+    const leafThenText = MergeWrap.decode(concatenatedWraps({
+      outer: { leafChoice: { values: [1] } }
+    }, {
+      outer: { text: 't' }
+    }))
+
+    expect(leafThenText.outer?.text).to.equal('t')
+    expect(leafThenText.outer).to.not.have.property('leafChoice')
+  })
+
+  it('should merge the same oneof member across copies of a merged message', () => {
+    const decoded = MergeWrap.decode(concatenatedWraps({
+      outer: { leafChoice: { values: [1], label: 'a' } }
+    }, {
+      outer: { leafChoice: { values: [2] } }
+    }))
+
+    expect(decoded.outer?.leafChoice?.values).to.deep.equal([1, 2])
+    expect(decoded.outer?.leafChoice?.label).to.equal('a')
   })
 
   it('should not merge elements of a repeated message field', () => {
