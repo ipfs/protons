@@ -1,3 +1,9 @@
+## [protons-runtime-v8.0.4](https://github.com/ipfs/protons/compare/protons-runtime-8.0.3...protons-runtime-8.0.4) (2026-12-15)
+
+### Bug Fixes
+
+* speed up encoding by not subclassing the varint writer op ([#221](https://github.com/ipfs/protons/issues/221)) ([15e31ee](https://github.com/ipfs/protons/commit/15e31ee8c187af76efec738b55e66e30e53a6d01)), closes [#109](https://github.com/ipfs/protons/issues/109)
+
 ## [protons-runtime-v8.0.3](https://github.com/ipfs/protons/compare/protons-runtime-8.0.2...protons-runtime-8.0.3) (2026-12-15)
 
 ### Bug Fixes
