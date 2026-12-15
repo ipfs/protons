@@ -142,7 +142,7 @@ class Uint8ArrayWriter implements Writer {
    * Writes an unsigned 32 bit value as a varint
    */
   uint32 (value: number): this {
-    // inlines this._push and uses VarintOp, since uint32 is by far the most frequent write
+    // this._push is inlined here with VarintOp, since uint32 is by far the most frequent write
     this.len += (this.tail = this.tail.next = new VarintOp(
       (value = value >>> 0) <
                 128
