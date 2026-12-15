@@ -1,3 +1,9 @@
+## [protons-v10.0.8](https://github.com/ipfs/protons/compare/protons-10.0.7...protons-10.0.8) (2026-12-15)
+
+### Bug Fixes
+
+* merge repeated singular message fields when decoding ([#218](https://github.com/ipfs/protons/issues/218)) ([ecab791](https://github.com/ipfs/protons/commit/ecab791a68881eb29c9a06452ef1726d3229f693)), closes [#217](https://github.com/ipfs/protons/issues/217)
+
 ## [protons-v10.0.7](https://github.com/ipfs/protons/compare/protons-10.0.6...protons-10.0.7) (2026-12-15)
 
 ### Bug Fixes
