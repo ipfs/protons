@@ -17,7 +17,6 @@ interface WriterOperation<T> {
  * @classdesc Scheduled writer operation
  */
 class Op<T> {
-  // declared only, so constructing one runs no field initializers
   /**
    * Function to call
    */
@@ -143,7 +142,7 @@ class Uint8ArrayWriter implements Writer {
    * Writes an unsigned 32 bit value as a varint
    */
   uint32 (value: number): this {
-    // here, the call to this.push has been inlined and a varint specific Op subclass is used.
+    // here, the call to this.push has been inlined and a varint specific op is used.
     // uint32 is by far the most frequently used operation and benefits significantly from this.
     this.len += (this.tail = this.tail.next = new VarintOp(
       (value = value >>> 0) <
@@ -423,9 +422,8 @@ function writeVarint32 (val: number, buf: Uint8Array, pos: number): void {
 /**
  * Constructs a new varint writer operation instance.
  *
- * Not a subclass of `Op`: one is created for every tag and length prefix, and
- * constructing it through `super()` is slow. `fn` is on the prototype, as in
- * protobuf.js
+ * Not a subclass of `Op`: one is created for every 32-bit varint write, and
+ * constructing it through `super()` is slow.
  *
  * @classdesc Scheduled varint writer operation
  */
