@@ -70,8 +70,8 @@ export namespace GlobalPacked {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           expanded: [],
           packedOldOption: [],
           expandedOldOption: [],

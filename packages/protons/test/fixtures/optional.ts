@@ -53,8 +53,8 @@ export namespace OptionalSubMessage {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
-        const obj: any = {}
+      }, (r, length, _opts, target) => {
+        const obj: any = target ?? {}
 
         const end = length == null ? r.len : r.pos + length
 
@@ -288,8 +288,8 @@ export namespace Optional {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {}
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {}
 
         const end = length == null ? r.len : r.pos + length
 
@@ -364,7 +364,7 @@ export namespace Optional {
             case 17: {
               obj.subMessage = OptionalSubMessage.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.subMessage
-              })
+              }, obj.subMessage)
               break
             }
             default: {

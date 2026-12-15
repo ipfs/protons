@@ -41,8 +41,8 @@ export namespace SpecPacked {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           str: '',
           packed: []
         }
@@ -357,8 +357,8 @@ export namespace DefaultPackedTypes {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           doubles: [],
           floats: [],
           int32s: [],
@@ -1160,8 +1160,8 @@ export namespace OptionPackedTypes {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           doubles: [],
           floats: [],
           int32s: [],
@@ -1911,8 +1911,8 @@ export namespace OptionExpandedTypes {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           doubles: [],
           floats: [],
           int32s: [],

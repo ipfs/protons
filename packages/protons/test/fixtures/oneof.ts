@@ -51,8 +51,8 @@ export namespace SubMessage {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
-        const obj: any = {
+      }, (r, length, _opts, target) => {
+        const obj: any = target ?? {
           foo: '',
           bar: 0
         }
@@ -245,8 +245,8 @@ export namespace OneOfMessage {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           fieldFive: ''
         }
 
@@ -299,7 +299,7 @@ export namespace OneOfMessage {
             case 6: {
               obj.fieldSix = SubMessage.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.fieldSix
-              })
+              }, obj.fieldSix)
 
               if (obj.fieldSeven != null) {
                 delete obj.fieldSeven
@@ -539,8 +539,8 @@ export namespace MessageWithoutOneOfs {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           fieldOne: '',
           fieldTwo: '',
           fieldThree: EnumType.Val1,
@@ -578,7 +578,7 @@ export namespace MessageWithoutOneOfs {
             case 6: {
               obj.fieldSix = SubMessage.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.fieldSix
-              })
+              }, obj.fieldSix)
               break
             }
             case 7: {
@@ -797,8 +797,8 @@ export namespace ThreeMemberOneOf {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
-        const obj: any = {}
+      }, (r, length, _opts, target) => {
+        const obj: any = target ?? {}
 
         const end = length == null ? r.len : r.pos + length
 
@@ -963,8 +963,8 @@ export namespace OneOfParent {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {}
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {}
 
         const end = length == null ? r.len : r.pos + length
 
@@ -975,7 +975,7 @@ export namespace OneOfParent {
             case 1: {
               obj.child = OneOfMessage.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.child
-              })
+              }, obj.child)
               break
             }
             default: {
