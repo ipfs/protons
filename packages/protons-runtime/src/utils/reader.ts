@@ -1,5 +1,6 @@
 import { decodeUint8Array, encodingLength } from 'uint8-varint'
 import { withArrayBuffer } from 'uint8arrays/with-array-buffer'
+import { MaxDepthError } from '../index.ts'
 import { readFloatLE, readDoubleLE } from './float.ts'
 import { LongBits } from './longbits.ts'
 import * as utf8 from './utf8.ts'
@@ -10,6 +11,11 @@ import type { Uint8ArrayList } from 'uint8arraylist'
 function indexOutOfRange (reader: Reader, writeLength?: number): RangeError {
   return RangeError(`index out of range: ${reader.pos} + ${writeLength ?? 1} > ${reader.len}`)
 }
+
+/**
+ * How deeply unknown groups can nest before `skipType` gives up
+ */
+const MAX_GROUP_DEPTH = 100
 
 function readFixed32End (buf: Uint8Array, end: number): number { // note that this uses `end`, not `pos`
   return (buf[end - 4] |
@@ -186,7 +192,7 @@ export class Uint8ArrayReader implements Reader {
   /**
    * Skips the next element of the specified wire type
    */
-  skipType (wireType: number): this {
+  skipType (wireType: number, depth: number = 0): this {
     switch (wireType) {
       case 0:
         this.skip()
@@ -198,8 +204,12 @@ export class Uint8ArrayReader implements Reader {
         this.skip(this.uint32())
         break
       case 3:
+        if (depth >= MAX_GROUP_DEPTH) {
+          throw new MaxDepthError(`Decode error - unknown groups nested more than ${MAX_GROUP_DEPTH} deep at offset ${this.pos}`)
+        }
+
         while ((wireType = this.uint32() & 7) !== 4) {
-          this.skipType(wireType)
+          this.skipType(wireType, depth + 1)
         }
         break
       case 5:
