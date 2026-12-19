@@ -23,6 +23,18 @@ describe('skipType', () => {
     expect(Basic.decode(nestedGroups(100))).to.deep.equal({ num: 5 })
   })
 
+  it('should not count sibling groups towards the depth', () => {
+    // one group holding 200 empty groups side by side, then `num: 5`
+    const buf = Uint8Array.from([
+      START_GROUP,
+      ...new Array(200).fill([START_GROUP, END_GROUP]).flat(),
+      END_GROUP,
+      0x10, 0x05
+    ])
+
+    expect(Basic.decode(buf)).to.deep.equal({ num: 5 })
+  })
+
   it('should throw when unknown groups are nested too deep', () => {
     expect(() => Basic.decode(nestedGroups(101))).to.throw(MaxDepthError)
       .with.property('code', 'ERR_MAX_DEPTH')
