@@ -13,8 +13,7 @@ function indexOutOfRange (reader: Reader, writeLength?: number): RangeError {
 }
 
 /**
- * How deeply unknown groups can nest before `skipType` gives up, matching the
- * default recursion limit of protobufjs and the C++ and Java implementations
+ * How deeply unknown groups can nest before `skipType` gives up
  */
 const MAX_GROUP_DEPTH = 100
 
