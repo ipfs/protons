@@ -204,7 +204,7 @@ export class Uint8ArrayReader implements Reader {
         this.skip(this.uint32())
         break
       case 3:
-        if (depth === MAX_GROUP_DEPTH) {
+        if (depth >= MAX_GROUP_DEPTH) {
           throw new MaxDepthError(`Decode error - unknown groups nested more than ${MAX_GROUP_DEPTH} deep`)
         }
 
