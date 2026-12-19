@@ -1,3 +1,9 @@
+## [protons-v10.0.9](https://github.com/ipfs/protons/compare/protons-10.0.8...protons-10.0.9) (2026-12-19)
+
+### Bug Fixes
+
+* limit how deeply nested unknown groups are skipped ([#222](https://github.com/ipfs/protons/issues/222)) ([f13959a](https://github.com/ipfs/protons/commit/f13959a7cb481fc0f76e4449799a82397e92ba4f))
+
 ## [protons-v10.0.8](https://github.com/ipfs/protons/compare/protons-10.0.7...protons-10.0.8) (2026-12-15)
 
 ### Bug Fixes
