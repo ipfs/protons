@@ -1,3 +1,9 @@
+## [protons-runtime-v8.0.5](https://github.com/ipfs/protons/compare/protons-runtime-8.0.4...protons-runtime-8.0.5) (2026-12-19)
+
+### Bug Fixes
+
+* limit how deeply nested unknown groups are skipped ([#222](https://github.com/ipfs/protons/issues/222)) ([f13959a](https://github.com/ipfs/protons/commit/f13959a7cb481fc0f76e4449799a82397e92ba4f))
+
 ## [protons-runtime-v8.0.4](https://github.com/ipfs/protons/compare/protons-runtime-8.0.3...protons-runtime-8.0.4) (2026-12-15)
 
 ### Bug Fixes
