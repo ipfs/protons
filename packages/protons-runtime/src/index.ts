@@ -397,7 +397,7 @@ export class MaxSizeError extends Error {
 }
 
 /**
- * Thrown when unknown groups are nested too deeply to skip
+ * Thrown when a message being decoded is nested more deeply than the allowed limit
  */
 export class MaxDepthError extends Error {
   /**
