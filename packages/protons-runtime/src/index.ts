@@ -396,6 +396,19 @@ export class MaxSizeError extends Error {
   public name = 'MaxSizeError'
 }
 
+/**
+ * Thrown when unknown groups are nested too deeply to skip
+ */
+export class MaxDepthError extends Error {
+  /**
+   * This will be removed in a future release
+   *
+   * @deprecated use the `.name` property instead
+   */
+  public code = 'ERR_MAX_DEPTH'
+  public name = 'MaxDepthError'
+}
+
 export class ParseError extends Error {
   /**
    * This will be removed in a future release
