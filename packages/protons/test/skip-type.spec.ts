@@ -1,5 +1,6 @@
 import { expect } from 'aegir/chai'
 import all from 'it-all'
+import { MaxDepthError } from 'protons-runtime'
 import { Basic } from './fixtures/basic.ts'
 
 // field 15 is not in `Basic`, so the decoder skips it as an unknown field
@@ -23,8 +24,8 @@ describe('skipType', () => {
   })
 
   it('should throw when unknown groups are nested too deep', () => {
-    expect(() => Basic.decode(nestedGroups(101))).to.throw()
-      .with.property('name', 'MaxDepthError')
+    expect(() => Basic.decode(nestedGroups(101))).to.throw(MaxDepthError)
+      .with.property('code', 'ERR_MAX_DEPTH')
   })
 
   it('should throw instead of overflowing the stack', () => {
