@@ -54,6 +54,7 @@ export function read (buffer: Uint8Array, start: number, end: number): string {
 
     if (i > 8191) {
       (parts ?? (parts = [])).push(String.fromCharCode.apply(String, chunk))
+      chunk.length = 0
       i = 0
     }
   }
