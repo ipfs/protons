@@ -1,3 +1,9 @@
+## [protons-v10.0.10](https://github.com/ipfs/protons/compare/protons-10.0.9...protons-10.0.10) (2027-01-01)
+
+### Bug Fixes
+
+* correct carry for large negative 64-bit values ([#215](https://github.com/ipfs/protons/issues/215)) ([3dc0935](https://github.com/ipfs/protons/commit/3dc0935dc000c2dee482f60566f2b5c29bd879ba)), closes [#214](https://github.com/ipfs/protons/issues/214)
+
 ## [protons-v10.0.9](https://github.com/ipfs/protons/compare/protons-10.0.8...protons-10.0.9) (2026-12-19)
 
 ### Bug Fixes
