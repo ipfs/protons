@@ -1,3 +1,9 @@
+## [protons-runtime-v8.0.6](https://github.com/ipfs/protons/compare/protons-runtime-8.0.5...protons-runtime-8.0.6) (2027-01-01)
+
+### Bug Fixes
+
+* correct carry for large negative 64-bit values ([#215](https://github.com/ipfs/protons/issues/215)) ([3dc0935](https://github.com/ipfs/protons/commit/3dc0935dc000c2dee482f60566f2b5c29bd879ba)), closes [#214](https://github.com/ipfs/protons/issues/214)
+
 ## [protons-runtime-v8.0.5](https://github.com/ipfs/protons/compare/protons-runtime-8.0.4...protons-runtime-8.0.5) (2026-12-19)
 
 ### Bug Fixes
