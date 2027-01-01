@@ -1,3 +1,31 @@
+## [protons-v10.0.9](https://github.com/ipfs/protons/compare/protons-10.0.8...protons-10.0.9) (2026-12-19)
+
+### Bug Fixes
+
+* limit how deeply nested unknown groups are skipped ([#222](https://github.com/ipfs/protons/issues/222)) ([f13959a](https://github.com/ipfs/protons/commit/f13959a7cb481fc0f76e4449799a82397e92ba4f))
+
+## [protons-v10.0.8](https://github.com/ipfs/protons/compare/protons-10.0.7...protons-10.0.8) (2026-12-15)
+
+### Bug Fixes
+
+* merge repeated singular message fields when decoding ([#218](https://github.com/ipfs/protons/issues/218)) ([ecab791](https://github.com/ipfs/protons/commit/ecab791a68881eb29c9a06452ef1726d3229f693)), closes [#217](https://github.com/ipfs/protons/issues/217)
+
+## [protons-v10.0.7](https://github.com/ipfs/protons/compare/protons-10.0.6...protons-10.0.7) (2026-12-15)
+
+### Bug Fixes
+
+* resolve oneof members by wire order when decoding ([#219](https://github.com/ipfs/protons/issues/219)) ([3693ff9](https://github.com/ipfs/protons/commit/3693ff9febbceecc5cf658b071e84213a6a36afa))
+
+### Trivial Changes
+
+* fix import order lint error ([#220](https://github.com/ipfs/protons/issues/220)) ([f9eb864](https://github.com/ipfs/protons/commit/f9eb8644b8e762dd709b78b410b8e70cd7e61657))
+
+## [protons-v10.0.6](https://github.com/ipfs/protons/compare/protons-10.0.5...protons-10.0.6) (2026-10-23)
+
+### Bug Fixes
+
+* store LongBits words unsigned ([#212](https://github.com/ipfs/protons/issues/212)) ([815bfb7](https://github.com/ipfs/protons/commit/815bfb707ee3da790d5c31057878a1478a17d708)), closes [#213](https://github.com/ipfs/protons/issues/213)
+
 ## [protons-v10.0.5](https://github.com/ipfs/protons/compare/protons-10.0.4...protons-10.0.5) (2026-09-18)
 
 ### Bug Fixes

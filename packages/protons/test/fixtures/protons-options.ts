@@ -30,8 +30,8 @@ export namespace MessageWithSizeLimitedRepeatedField {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           repeatedField: []
         }
 
@@ -180,8 +180,8 @@ export namespace MessageWithSizeLimitedMap {
           if (opts.lengthDelimited !== false) {
             w.ldelim()
           }
-        }, (r, length) => {
-          const obj: any = {
+        }, (r, length, _opts, target) => {
+          const obj: any = target ?? {
             key: '',
             value: ''
           }
@@ -299,8 +299,8 @@ export namespace MessageWithSizeLimitedMap {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           mapField: new Map<string, string>()
         }
 

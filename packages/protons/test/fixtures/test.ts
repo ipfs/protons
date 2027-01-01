@@ -44,8 +44,8 @@ export namespace SubMessage {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
-        const obj: any = {
+      }, (r, length, _opts, target) => {
+        const obj: any = target ?? {
           foo: ''
         }
 
@@ -274,8 +274,8 @@ export namespace AllTheTypes {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           field14: []
         }
 
@@ -336,7 +336,7 @@ export namespace AllTheTypes {
             case 13: {
               obj.field13 = SubMessage.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.field13
-              })
+              }, obj.field13)
               break
             }
             case 14: {

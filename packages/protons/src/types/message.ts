@@ -120,8 +120,9 @@ export class Message implements Type {
       }
     }
 
-    // reverse order of oneofs as spec says last field overwrites all others
-    this.oneOfs = Object.values(def.oneofs).map(({ oneof }) => oneof.reverse())
+    // reversed so the encoder keeps the last declared member, copied so each
+    // field's `oneof` stays in declaration order
+    this.oneOfs = Object.values(def.oneofs).map(({ oneof }) => [...oneof].reverse())
   }
 
   init (): void {
@@ -191,7 +192,10 @@ ${indent}                  value: opts.limits?.${field.name}$value
 ${indent}              }`
     }
 
-    return `${this.jsType.decode}.codec().decode(${reader}, ${reader}.uint32()${opts})`
+    // https://protobuf.dev/programming-guides/encoding/#last-one-wins
+    const target = field instanceof MessageField ? `, obj.${field.name}` : ''
+
+    return `${this.jsType.decode}.codec().decode(${reader}, ${reader}.uint32()${opts}${target})`
   }
 
   getStreamingDecoder (field: Field, prefix: string, indent: '', reader = 'r'): string {
@@ -283,7 +287,6 @@ export interface ${this.pbType}Input {
     }
 
     const enforceOneOfEncoding = this.createOneOfEncoding()
-    const enforceOneOfDecoding = this.createOneOfDecoding()
     const streamEvents = this.getStreamEvents()
 
     const encodeFields = this.fields.map(field => field.getEncoder(this))
@@ -316,8 +319,8 @@ export interface ${this.pbType}Input {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length${decodeOpts}) => {
-        const obj: any = {${this.createDefaultObject()}}
+      }, (r, length${decodeOpts === '' ? ', _opts' : decodeOpts}, target) => {
+        const obj: any = target ?? {${this.createDefaultObject()}}
 
         const end = length == null ? r.len : r.pos + length
 
@@ -331,7 +334,7 @@ export interface ${this.pbType}Input {
             }
           }
         }
-${enforceOneOfDecoding === '' ? '' : `${enforceOneOfDecoding}\n`}
+
         return obj
       }, function * (r, length, prefix${decodeOpts}) {
         ${this.createLimitObject()}const end = length == null ? r.len : r.pos + length
@@ -417,28 +420,6 @@ ${oneOfs}`
     }
 
     return oneOfs
-  }
-
-  private createOneOfDecoding (): string {
-    return this.oneOfs.map(fields => {
-      if (fields.length < 2) {
-        return ''
-      }
-
-      let oneOf = ''
-
-      for (const name of fields) {
-        oneOf += `
-        if (obj.${name} != null) {
-${fields
-  .filter(field => field !== name)
-  .map(name => `          delete obj.${name}`).join('\n')}
-        }
-`
-      }
-
-      return oneOf.trimEnd()
-    }).join('\n').trimEnd()
   }
 
   createDefaultObject (indent = ''): string {

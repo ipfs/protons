@@ -117,8 +117,8 @@ export namespace CircuitRelay {
           if (opts.lengthDelimited !== false) {
             w.ldelim()
           }
-        }, (r, length, opts = {}) => {
-          const obj: any = {
+        }, (r, length, opts = {}, target) => {
+          const obj: any = target ?? {
             id: uint8ArrayAlloc(0),
             addrs: []
           }
@@ -266,8 +266,8 @@ export namespace CircuitRelay {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {}
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {}
 
         const end = length == null ? r.len : r.pos + length
 
@@ -282,13 +282,13 @@ export namespace CircuitRelay {
             case 2: {
               obj.srcPeer = CircuitRelay.Peer.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.srcPeer
-              })
+              }, obj.srcPeer)
               break
             }
             case 3: {
               obj.dstPeer = CircuitRelay.Peer.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.dstPeer
-              })
+              }, obj.dstPeer)
               break
             }
             case 4: {

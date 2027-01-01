@@ -54,8 +54,8 @@ export namespace SingularSubMessage {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
-        const obj: any = {
+      }, (r, length, _opts, target) => {
+        const obj: any = target ?? {
           foo: '',
           bar: 0
         }
@@ -292,8 +292,8 @@ export namespace Singular {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length, opts = {}) => {
-        const obj: any = {
+      }, (r, length, opts = {}, target) => {
+        const obj: any = target ?? {
           double: 0,
           float: 0,
           int32: 0,
@@ -385,7 +385,7 @@ export namespace Singular {
             case 17: {
               obj.subMessage = SingularSubMessage.codec().decode(r, r.uint32(), {
                 limits: opts.limits?.subMessage
-              })
+              }, obj.subMessage)
               break
             }
             default: {

@@ -48,8 +48,8 @@ export namespace pb {
           if (opts.lengthDelimited !== false) {
             w.ldelim()
           }
-        }, (r, length) => {
-          const obj: any = {
+        }, (r, length, _opts, target) => {
+          const obj: any = target ?? {
             identityKey: uint8ArrayAlloc(0),
             identitySig: uint8ArrayAlloc(0),
             data: uint8ArrayAlloc(0)
@@ -177,8 +177,8 @@ export namespace pb {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
-        const obj: any = {}
+      }, (r, length, _opts, target) => {
+        const obj: any = target ?? {}
 
         const end = length == null ? r.len : r.pos + length
 

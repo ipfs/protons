@@ -1,4 +1,22 @@
-## [protons-runtime-v8.0.2](https://github.com/ipfs/protons/compare/protons-runtime-8.0.1...protons-runtime-8.0.2) (2026-10-15)
+## [protons-runtime-v8.0.5](https://github.com/ipfs/protons/compare/protons-runtime-8.0.4...protons-runtime-8.0.5) (2026-12-19)
+
+### Bug Fixes
+
+* limit how deeply nested unknown groups are skipped ([#222](https://github.com/ipfs/protons/issues/222)) ([f13959a](https://github.com/ipfs/protons/commit/f13959a7cb481fc0f76e4449799a82397e92ba4f))
+
+## [protons-runtime-v8.0.4](https://github.com/ipfs/protons/compare/protons-runtime-8.0.3...protons-runtime-8.0.4) (2026-12-15)
+
+### Bug Fixes
+
+* speed up encoding by not subclassing the varint writer op ([#221](https://github.com/ipfs/protons/issues/221)) ([15e31ee](https://github.com/ipfs/protons/commit/15e31ee8c187af76efec738b55e66e30e53a6d01)), closes [#109](https://github.com/ipfs/protons/issues/109)
+
+## [protons-runtime-v8.0.3](https://github.com/ipfs/protons/compare/protons-runtime-8.0.2...protons-runtime-8.0.3) (2026-12-15)
+
+### Bug Fixes
+
+* merge repeated singular message fields when decoding ([#218](https://github.com/ipfs/protons/issues/218)) ([ecab791](https://github.com/ipfs/protons/commit/ecab791a68881eb29c9a06452ef1726d3229f693)), closes [#217](https://github.com/ipfs/protons/issues/217)
+
+## [protons-runtime-v8.0.2](https://github.com/ipfs/protons/compare/protons-runtime-8.0.1...protons-runtime-8.0.2) (2026-10-23)
 
 ### Bug Fixes
 

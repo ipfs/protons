@@ -26,8 +26,8 @@ export namespace MessageWithRequired {
         if (opts.lengthDelimited !== false) {
           w.ldelim()
         }
-      }, (r, length) => {
-        const obj: any = {
+      }, (r, length, _opts, target) => {
+        const obj: any = target ?? {
           scalarField: 0
         }
 
